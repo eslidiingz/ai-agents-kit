@@ -14,6 +14,27 @@ The failure this skill prevents: writing a sprint doc that quietly decides the d
 
 Other skills named here (`process-flow`, a brainstorming/design skill, a planning skill) are optional helpers: use one when the session has it; when it doesn't, do that step yourself as described. Nothing here requires a particular plugin.
 
+## Asking the owner — choice boxes
+
+Every question to the owner (open questions, "maybe" items, proposed additions, approvals,
+decisions before building) is asked the same way:
+
+- **The session has a choice tool** (e.g. `AskUserQuestion`) → ask with it, not as a list in prose:
+  - one question per decision, self-contained (the dialog may cover the chat): what is being
+    decided and why it matters, in one or two short sentences;
+  - 2–4 options, each with a one-line description of what it means or trades off. The
+    **recommended** option comes first and its label ends with " (แนะนำ)". Don't add an
+    "อื่นๆ / other" option: the tool's own free-text answer lets the owner type their own;
+  - a question with no recommendation (you need the owner's input, e.g. how they will use it):
+    2–4 likely answers, none marked;
+  - at most 4 questions per call, most important first; ask the rest in the next call once those
+    are answered;
+  - put the diagram, table or explanation in the chat text **before** the call, so the owner can
+    look at it while answering.
+- **No choice tool** (e.g. a headless run) → a numbered list in text, each question with
+  **แนะนำ:** and a one-line reason, and say the owner can reply "ตามที่แนะนำ" or name only the
+  ones they change.
+
 ## Before writing
 
 1. Read the source the owner picked from (roadmap, spec, backlog). Do not change it.
@@ -47,7 +68,7 @@ Other skills named here (`process-flow`, a brainstorming/design skill, a plannin
 
 ## After writing
 
-- Reply in the owner's language: the table, what you moved to Out and why, any proposed additions as a question, and anything the owner must decide.
+- Reply in the owner's language: the table, what you moved to Out and why, any proposed additions as a question, and anything the owner must decide — asked as in **Asking the owner**.
 - Do not commit unless the owner asks.
 - Then go straight on to running the sprint (below), in the same reply. Do not stop and wait to be told to start the first item.
 
@@ -61,7 +82,11 @@ Keep the sprint moving without being told the next step. The owner's decisions a
 
    Proposed additions the item depends on are designed together with it once the owner OKs them; their questions join the item's open questions.
 2. **Owner approves the design** → set the status to `approved` and make sure the item's section has an `**Approved design**` part: the flow summary, the decisions with their date, and the acceptance criteria (`process-flow` writes this itself when it runs on a sprint item).
-3. **Plan and build that item.** Plan with a planning skill if the session has one, else a short numbered plan in the reply; build with the project's usual process. Status `building`, then `done` once its acceptance criteria pass. Commits and PRs only as the owner has said.
+3. **Plan and build that item.** Plan with a planning skill if the session has one, else a short numbered plan in the reply. Before building, check the plan against `Approved design` and list every decision it needs that the design does not cover: field rules and limits, what can be edited later, error behaviour, new dependencies, new env vars or secrets, external or paid services.
+   - **New dependency, external or paid service, or anything that needs a secret** → always ask the owner first, with a recommended answer (and a no-dependency option when one exists). Building waits for the answer.
+   - **Any other uncovered decision** → ask (see **Asking the owner**), each with a recommended answer. If the owner already said to go ahead with your recommendations, don't ask again: write each one into the item under `**Agent's calls**` (decision + one-line reason) before building, so the owner can overrule it later.
+
+   Then build with the project's usual process. Status `building`, then `done` once its acceptance criteria pass. Commits and PRs only as the owner has said.
 4. **Next item** → back to step 1. When every item is `done` or `owner to decide`, reply with the final table and stop.
 
 As items move, update the status table in the same doc; do not start a new doc for the same sprint.
@@ -76,3 +101,4 @@ As items move, update the status table in the same doc; do not start a new doc f
 | Deciding a "maybe" item for the owner | Status `owner to decide`, explanation, question |
 | Designing all items up front | One item at a time, in table order |
 | Stopping after the doc, waiting to be told to start | Go on to the first item's design in the same reply |
+| Deciding details or adding a dependency while building, telling the owner afterwards | Ask before building, or record it under **Agent's calls** first; dependencies and secrets always need the owner's OK |

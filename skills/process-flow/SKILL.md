@@ -18,6 +18,27 @@ unlabelled outcomes) rather than papering over them.
 - **Never start implementing inside this skill.** Coding begins only after the owner approves,
   and then through whatever process the project uses (see step 6).
 
+## Asking the owner — choice boxes
+
+Every question to the owner (open questions, "maybe" items, proposed additions, approvals,
+decisions before building) is asked the same way:
+
+- **The session has a choice tool** (e.g. `AskUserQuestion`) → ask with it, not as a list in prose:
+  - one question per decision, self-contained (the dialog may cover the chat): what is being
+    decided and why it matters, in one or two short sentences;
+  - 2–4 options, each with a one-line description of what it means or trades off. The
+    **recommended** option comes first and its label ends with " (แนะนำ)". Don't add an
+    "อื่นๆ / other" option: the tool's own free-text answer lets the owner type their own;
+  - a question with no recommendation (you need the owner's input, e.g. how they will use it):
+    2–4 likely answers, none marked;
+  - at most 4 questions per call, most important first; ask the rest in the next call once those
+    are answered;
+  - put the diagram, table or explanation in the chat text **before** the call, so the owner can
+    look at it while answering.
+- **No choice tool** (e.g. a headless run) → a numbered list in text, each question with
+  **แนะนำ:** and a one-line reason, and say the owner can reply "ตามที่แนะนำ" or name only the
+  ones they change.
+
 ## Workflow
 
 ### 1. Read the requirement
@@ -50,7 +71,7 @@ Build this table in your head (or show it if the requirement is messy):
 Anything the requirement does not define is a question, numbered, each with a **recommended
 answer** and a one-line reason. Typical gaps: a decision branch with no outcome, who handles an
 error, timeouts/expiry, what happens on repeat, permissions, what the other actor sees.
-Present them **before or alongside** the diagram. Where a branch is undefined, still draw it and
+Ask them as in **Asking the owner**, right after the diagram (step 4) so the owner sees it while answering. Where a branch is undefined, still draw it and
 end it in a box labelled `?` + the question number (e.g. "ยังไม่กำหนด (ข้อ 2)"), so the gap is
 visible on the picture.
 
@@ -89,7 +110,8 @@ are several topics, in the order the flow happens.
 
 ### 5. Iterate until approved
 
-Ask the owner to answer the open questions and to approve or correct the flow. Redraw the whole
+Ask the owner to answer the open questions (see **Asking the owner**). Once none are left, ask for
+approval the same way: "อนุมัติ flow นี้ (แนะนำ)" / "ขอแก้" (the owner types what to change). Redraw the whole
 diagram after each round (do not patch in prose). Keep a running list of decisions made. Stop when
 the owner says the flow is approved — then give a one-paragraph Thai summary of the final flow and
 the decisions.

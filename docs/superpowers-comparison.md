@@ -41,13 +41,22 @@ since either side may have changed.
    Idea: after approval, have a fresh subagent read the `Approved design` + acceptance criteria and
    list what a builder would still have to ask; fall back to self-review without a subagent tool.
 3. **Too many questions in one message.** Test run: proposed addition + "maybe" item + 7 flow
-   questions in one reply. Idea: cap per message (e.g. the 3 that change the flow most), rest later.
+   questions in one reply. **Addressed in 0.6.0:** both skills ask through a choice tool when the
+   session has one (`AskUserQuestion`): recommended option first, labelled "(แนะนำ)", free text for
+   anything else, at most 4 questions per call. Headless runs fall back to a numbered list with
+   **แนะนำ:**. Still to check in the desktop app: how the boxes feel with 6–8 questions.
 4. **Swimlanes fit flows only.** Data-only, wording or visual items fall back to a design skill or
    one question. Idea: a lightweight non-flow design path inside sprint-planning.
 5. **No approaches/trade-offs step.** process-flow draws one flow; it never offers 2–3 alternatives.
    Idea: when a decision has real alternatives, show them before drawing.
-6. **Untested paths (as of 2026-12-11):** after flow approval → `Approved design` written → status
-   `approved` → plan → build → next item; and the "keep source numbers" rule.
+6. **Build-time decisions outside the approved design.** Test run: while building, the agent chose
+   details the flow never covered (due date set only at creation, not editable) and added a
+   dependency (`nodemailer`) without asking — disclosed in the reply, but not asked first.
+   **Addressed in 0.6.0:** sprint-planning step 3 checks the plan against `Approved design` first;
+   dependencies, external services and secrets always wait for the owner; other gaps are asked, or
+   recorded under `Agent's calls` when the owner said to go with the recommendations. Verified in a
+   fresh headless run: it stopped before building and asked about `nodemailer` (with a
+   no-dependency alternative) plus 5 other uncovered decisions.
 7. **Diamond label length** is only enforced in the SVG template; the Mermaid fallback produced
    long questions (e.g. "มีงานใกล้ครบกำหนดหรือเลยกำหนดแล้ว?"). Idea: apply the same ≤ 16-char rule.
 
@@ -72,3 +81,8 @@ Scratch todo-app project with a 4-item `ROADMAP.md`:
   for item 1 in the same reply.
 - `process-flow` on a sprint item used the doc's Builds on / In-Out / open questions; without the
   visualize tools it fell back to Mermaid + ASCII, as specified.
+- After the owner approved the flow ("ทำต่อได้เลย"): `Approved design` with 10 Given/When/Then
+  criteria written into the item, item built with tests (`npm test` 11/11 pass), status `done`, then
+  it moved on to the next item's design by itself with one open question. Real e-mail sending was
+  not verified (dependency not installed).
+- A fresh run kept the roadmap's own numbers (1 / 3 / 2) in the table and in the reply.
