@@ -12,7 +12,7 @@ A sprint doc is a **scope contract**, not a design. It records which items the o
 
 The failure this skill prevents: writing a sprint doc that quietly decides the design (tables, slots, units, screens), adds work the owner did not pick, or rewrites the roadmap it came from.
 
-Other skills named here (`process-flow`, a brainstorming/design skill, a planning skill) are optional helpers: use one when the session has it; when it doesn't, do that step yourself as described. Nothing here requires a particular plugin.
+Other skills named here (`process-flow`, `state-diagram`, a brainstorming/design skill, a planning skill) are optional helpers: use one when the session has it; when it doesn't, do that step yourself as described. Nothing here requires a particular plugin.
 
 ## Asking the owner — choice boxes
 
@@ -77,8 +77,9 @@ decisions before building) is asked the same way:
 Keep the sprint moving without being told the next step. The owner's decisions and approvals are the only stops; everything between them you start yourself.
 
 1. **Design the next item.** Take the first item in table order whose status is `todo` or `designing` (skip `owner to decide`), set it to `designing`, and start its design:
-   - it has actors, steps or decisions (most features) → run the `process-flow` skill on it, passing the item's section (What it is, Builds on, In / Out, Open for design) as the requirement;
-   - otherwise (pure data, wording, config, visual polish), or `process-flow` is not available → a brainstorming/design skill if the session has one, else ask the owner **one open question** about why or how they will use it and continue from the answer.
+   - it has actors handing work to each other, steps or decisions (most features) → run the `process-flow` skill on it, passing the item's section (What it is, Builds on, In / Out, Open for design) as the requirement;
+   - it is one thing whose behaviour is its states — a screen, a component (picker, upload, form) or a record's status lifecycle → run the `state-diagram` skill on it, passing the item's section the same way. An item can need both: the flow first, then the states of its busiest screen;
+   - otherwise (pure data, wording, config, visual polish), or the skill it needs is not available → a brainstorming/design skill if the session has one, else ask the owner **one open question** about why or how they will use it and continue from the answer.
 
    Proposed additions the item depends on are designed together with it once the owner OKs them; their questions join the item's open questions.
 2. **Owner approves the design** → set the status to `approved` and make sure the item's section has an `**Approved design**` part: the flow summary, the decisions with their date, and the acceptance criteria (`process-flow` writes this itself when it runs on a sprint item).

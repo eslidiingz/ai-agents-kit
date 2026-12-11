@@ -1,6 +1,6 @@
 ---
 name: process-flow
-description: Turn a requirement into a BPMN-style swimlane process workflow (lanes per actor, pill start/end, task boxes, yes/no decision diamonds) rendered inline, so the owner can decide the workflow BEFORE any code is written. Lists open questions with recommended answers, iterates until approved, then offers to save a real BPMN 2.0 file and to turn the flow into acceptance criteria. Use whenever the user says "วาด BPMN", "swimlane", "process flow", "workflow ก่อนโค้ด", "แปลง requirement เป็น flow", "flowchart", "วาด flow", "ขั้นตอนการทำงาน", "ใครทำอะไรต่อจากใคร", or hands over a feature request / spec / issue and wants to see how it should work step by step before implementation — even if they don't say "BPMN". Not for sequence diagrams, ER diagrams, architecture boxes, or charts of data.
+description: Turn a requirement into a BPMN-style swimlane process workflow (lanes per actor, pill start/end, task boxes, yes/no decision diamonds) rendered inline, so the owner can decide the workflow BEFORE any code is written. Lists open questions with recommended answers, iterates until approved, then offers to save a real BPMN 2.0 file and to turn the flow into acceptance criteria. Use whenever the user says "วาด BPMN", "swimlane", "process flow", "workflow ก่อนโค้ด", "แปลง requirement เป็น flow", "flowchart", "วาด flow", "ขั้นตอนการทำงาน", "ใครทำอะไรต่อจากใคร", or hands over a feature request / spec / issue and wants to see how it should work step by step before implementation — even if they don't say "BPMN". Not for the states of one screen, component or record status (use state-diagram), sequence diagrams, ER diagrams, architecture boxes, or charts of data.
 argument-hint: "[requirement text, spec path, or issue]"
 ---
 
@@ -13,7 +13,7 @@ unlabelled outcomes) rather than papering over them.
 
 - Write all owner-facing output (diagram labels, open questions, legend, summaries) in **Thai**,
   short and plain. Keep technical identifiers (status codes, field names) in `code`.
-- Other skills, agents and tools named here (subagents, `sprint-planning`, the visualize tools) are
+- Other skills, agents and tools named here (subagents, `sprint-planning`, `state-diagram`, the visualize tools) are
   optional: use one when the session has it, otherwise follow the fallback given in that step.
 - **Never start implementing inside this skill.** Coding begins only after the owner approves,
   and then through whatever process the project uses (see step 6).
@@ -46,6 +46,8 @@ decisions before building) is asked the same way:
 Sources: the chat message, a spec file path, an issue/feature-request code, a ticket, or an item
 of a sprint doc (written by `sprint-planning`): there, What it is / Builds on / In / Out are the
 requirement and its Open for design questions are your starting open questions.
+If the requirement is really one thing's states (a screen, a component, a status lifecycle) rather
+than actors handing work to each other, say so and use `state-diagram` instead.
 If the flow changes **existing** behaviour, ground it in reality first: what the code does now,
 what was decided before (project memory, decision notes, existing diagrams). Keep this brief.
 For anything bigger than 1–2 file reads, delegate the lookup to an exploration/analyst subagent

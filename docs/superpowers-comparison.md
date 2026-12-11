@@ -31,6 +31,8 @@ since either side may have changed.
   than added silently, items keep their source numbers.
 - Light and opt-in; works alongside other plugins; does not commit design files on its own.
 - Session handoff with carry-over of open items.
+- (0.7.0) `state-diagram`: one screen/component/status as states, with a state × event matrix that
+  forces fail / cancel / reload / double-click cases into the open. superpowers has nothing like it.
 
 ## ez — weaknesses (improvement backlog)
 

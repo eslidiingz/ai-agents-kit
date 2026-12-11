@@ -48,13 +48,15 @@ If the second command reports "already at the latest version", the plugin is up 
 | `/clear-handoff [days=7] [--all] [--dry-run]` | Cleans up old handoffs per stream: deletes every handoff older than `days` (a stream's newest too, once nobody has continued it that long) and superseded ones whose PRs are all merged/closed; open items carry over into the same stream's handoff that stays. Works without git. Also cleans up `next-session-*.md` files from older versions. |
 | `/process-flow [requirement]` | Turns a requirement (or a sprint item) into a BPMN-style swimlane (one lane per actor, yes/no decisions, undefined branches shown on the picture) before any code is written. Asks its open questions as choice boxes, iterates until the owner approves, then offers a BPMN 2.0 file and Given/When/Then acceptance criteria — written straight into the sprint doc when the flow is a sprint item. Draws inline in the Claude desktop app; falls back to Mermaid elsewhere. |
 | `/sprint-planning [items or source]` | Turns the items the owner picked from a roadmap, spec or backlog into a sprint doc that is a scope contract, not a design: status table (items keep their source numbers), per item what it builds on, in/out with reasons, and open design questions. Discovered prerequisites become proposed additions for the owner to approve. Leaves the source untouched. Then runs the sprint itself, one item at a time — see below. |
+| `/state-diagram [thing or requirement]` | Maps the states of one thing — a screen, a component (picker, upload, form) or a record's status lifecycle — before any code: what the user sees in each state and which event moves it where. Checks every state against every event (fail, cancel, reload, double click, back…) so missing cases become choice-box questions with a recommended answer; once approved, writes Given/When/Then criteria (into the sprint doc for a sprint item). Draws inline in the Claude desktop app; falls back to Mermaid `stateDiagram-v2` elsewhere. |
 
 ## How a sprint runs
 
 `/sprint-planning` writes the sprint doc and keeps going on its own; it only stops for your decisions.
 
-1. **Design** the next item in table order: `/process-flow` for anything with actors, steps or decisions;
-   otherwise a design skill if one is installed, or one question to you.
+1. **Design** the next item in table order: `/process-flow` for actors handing work to each other, `/state-diagram`
+   for one screen, component or status with several states; otherwise a design skill if one is installed, or one
+   question to you.
 2. **You approve** the design → the item gets an `Approved design` part (summary, decisions, acceptance criteria)
    and status `approved`.
 3. **Check before building**: anything the plan needs that the design did not decide is asked first. New
@@ -66,7 +68,7 @@ Nothing is committed unless you ask.
 
 ## Questions to you — choice boxes
 
-`/sprint-planning` and `/process-flow` ask every question as a choice box when the session supports it
+`/sprint-planning`, `/process-flow` and `/state-diagram` ask every question as a choice box when the session supports it
 (e.g. the Claude desktop app):
 
 - the recommended answer comes first, labelled **(แนะนำ)**, and every option has a one-line description;
