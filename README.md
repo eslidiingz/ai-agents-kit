@@ -1,4 +1,4 @@
-# ez — Claude Code starter kit
+# ez — Claude Code AI agents kit
 
 Project-agnostic skills and agents for [Claude Code](https://claude.com/claude-code), packaged as the `ez` plugin.
 Skills are invoked as `/ez:<skill>`.
@@ -8,22 +8,29 @@ Skills are invoked as `/ez:<skill>`.
 Add the marketplace first, then install the plugin:
 
 ```bash
-claude plugin marketplace add eslidiingz/ai-agents-skills
-claude plugin install ez@ez-starter-kit
+claude plugin marketplace add eslidiingz/ai-agents-kit
+claude plugin install ez@ai-agents-kit
 ```
 
 Start a new Claude Code session afterwards to pick up the skills.
-Working from a local clone instead? Use the clone's path in place of `eslidiingz/ai-agents-skills`.
+Working from a local clone instead? Use the clone's path in place of `eslidiingz/ai-agents-kit`.
 
-> `Plugin "ez" not found in marketplace "ez-starter-kit"` usually means the `marketplace add` step was skipped.
+> `Plugin "ez" not found in marketplace "ai-agents-kit"` usually means the `marketplace add` step was skipped.
+
+> Installed it earlier as `ez@ez-starter-kit`? The marketplace was renamed. Remove the old one, then install again as above:
+>
+> ```bash
+> claude plugin uninstall ez@ez-starter-kit
+> claude plugin marketplace remove ez-starter-kit
+> ```
 
 ## Update
 
 Refresh the marketplace, then update the plugin:
 
 ```bash
-claude plugin marketplace update ez-starter-kit
-claude plugin update ez@ez-starter-kit
+claude plugin marketplace update ai-agents-kit
+claude plugin update ez@ai-agents-kit
 ```
 
 Start a new Claude Code session afterwards to apply the update.

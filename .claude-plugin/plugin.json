@@ -1,9 +1,9 @@
 {
   "name": "ez",
   "version": "0.3.0",
-  "description": "eslidiingz's starter kit of project-agnostic Claude Code skills and agents.",
+  "description": "eslidiingz's kit of project-agnostic Claude Code skills and agents.",
   "author": {
     "name": "eslidiingz"
   },
-  "keywords": ["skills", "handoff", "session", "starter-kit"]
+  "keywords": ["skills", "handoff", "session", "agents-kit"]
 }
