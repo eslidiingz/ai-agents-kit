@@ -13,6 +13,8 @@ unlabelled outcomes) rather than papering over them.
 
 - Write all owner-facing output (diagram labels, open questions, legend, summaries) in **Thai**,
   short and plain. Keep technical identifiers (status codes, field names) in `code`.
+- Other skills, agents and tools named here (subagents, `sprint-planning`, the visualize tools) are
+  optional: use one when the session has it, otherwise follow the fallback given in that step.
 - **Never start implementing inside this skill.** Coding begins only after the owner approves,
   and then through whatever process the project uses (see step 6).
 
@@ -20,7 +22,9 @@ unlabelled outcomes) rather than papering over them.
 
 ### 1. Read the requirement
 
-Sources: the chat message, a spec file path, an issue/feature-request code, a ticket.
+Sources: the chat message, a spec file path, an issue/feature-request code, a ticket, or an item
+of a sprint doc (written by `sprint-planning`): there, What it is / Builds on / In / Out are the
+requirement and its Open for design questions are your starting open questions.
 If the flow changes **existing** behaviour, ground it in reality first: what the code does now,
 what was decided before (project memory, decision notes, existing diagrams). Keep this brief.
 For anything bigger than 1–2 file reads, delegate the lookup to an exploration/analyst subagent
@@ -102,7 +106,12 @@ project has routing rules, follow them; if not, write it directly).
 write acceptance criteria in Given/When/Then form (Thai), plus the rules/numbers from the legend,
 plus the resolved open questions. This brief is what goes to the implementer — not the picture.
 
-Offer both; do neither without a yes.
+**When the flow is a sprint item:** do (b) without asking — write it into that item's section of the
+sprint doc under `**Approved design**` (one-paragraph summary, decisions with today's date, the
+acceptance criteria), set the item's status to `approved`, then hand straight back to the sprint:
+its next step is planning and building that item. Still offer (a).
+
+Otherwise offer both; do neither without a yes.
 
 ### 7. Fallback when show_widget is unavailable
 
