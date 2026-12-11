@@ -1,6 +1,6 @@
 ---
-name: clear-next-session
-description: Clean up old next-session handoff files written by /ez:next-session — per stream of work, delete every handoff older than the age threshold (the stream's newest too, once nothing has been updated for that long) and superseded ones whose PRs are all merged/closed, and never lose an open item that didn't carry over. Use when the user says "clear next-session", "clean up handoffs", "ล้าง handoff", "ลบ next-session เก่า". Works with or without git.
+name: clear-handoff
+description: Clean up old session handoff files written by the handoff skill (and next-session-*.md files from older versions) — per stream of work, delete every handoff older than the age threshold (the stream's newest too, once nothing has been updated for that long) and superseded ones whose PRs are all merged/closed, and never lose an open item that didn't carry over. Use when the user says "clear handoff", "clean up handoffs", "clear next-session", "ล้าง handoff", "ลบ next-session เก่า". Works with or without git.
 argument-hint: "[days=7] [--all] [--dry-run]"
 allowed-tools: Bash, Read, Write, Edit, Grep, Glob
 ---
@@ -20,7 +20,7 @@ No confirmation step: once the rules below have decided, delete. The carry-over 
 
 ## 1) Find handoffs
 
-Handoffs live wherever `/ez:next-session` wrote them:
+Handoffs live wherever the `handoff` skill wrote them:
 - the session's persistent memory directory, if the system prompt names one;
 - `<project root>/.claude/handoffs/`.
 
@@ -30,7 +30,7 @@ Run the bundled scanner from this skill's base directory on every location that 
 bash "<skill-base-dir>/scripts/scan.sh" "<memory dir>" "<project root>/.claude/handoffs"
 ```
 
-For each `next-session-*.md`, grouped by **stream** (one line of work: `stream:` in the frontmatter, else the slug in `next-session-<date>-<stream>.md`, else `default`) and newest first, it prints the date, age in days, whether it is the newest in its stream, the state of every PR written as `owner/repo#N` or a GitHub PR URL (`MERGED` / `CLOSED` / `OPEN` / `UNKNOWN`), and bare `#N` refs that can't be checked.
+For each handoff file (`handoff-*.md`, plus `next-session-*.md` from older versions), grouped by **stream** (one line of work: `stream:` in the frontmatter, else the slug in `handoff-<date>-<stream>.md`, else `default`) and newest first, it prints the date, age in days, whether it is the newest in its stream, the state of every PR written as `owner/repo#N` or a GitHub PR URL (`MERGED` / `CLOSED` / `OPEN` / `UNKNOWN`), and bare `#N` refs that can't be checked.
 No git or `gh`? PR states come back `UNKNOWN` and the rules below fall back to age and supersession only.
 
 No handoff files anywhere → say so and stop.
@@ -61,7 +61,7 @@ When no handoff of that stream is kept (all older than `days`, or `--all`), ther
 
 On `--dry-run`, show the table from step 5 as a plan and stop.
 
-Otherwise carry orphans over first, then delete the cleared files. Never touch files other than `next-session-*.md`.
+Otherwise carry orphans over first, then delete the cleared files. Never touch files other than `handoff-*.md` and `next-session-*.md`.
 
 In a memory directory, also update `MEMORY.md`: remove the index lines of cleared files, and if the kept handoff's line says `(superseded …)` while nothing newer exists, remove that note.
 

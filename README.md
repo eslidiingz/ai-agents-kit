@@ -1,7 +1,7 @@
 # ez — Claude Code AI agents kit
 
 Project-agnostic skills and agents for [Claude Code](https://claude.com/claude-code), packaged as the `ez` plugin.
-Skills are invoked as `/ez:<skill>`.
+Call a skill by its name, e.g. `/handoff`. If another plugin has a skill with the same name, use `/ez:<skill>` instead.
 
 ## Install
 
@@ -40,14 +40,15 @@ If the second command reports "already at the latest version", the plugin is up 
 
 | Skill | What it does |
 |---|---|
-| `/ez:next-session [topic]` | Ends a session with a handoff file (done · open · blocked on you · env/ops · proposed order) and a ready-to-paste prompt for the next session, then replaces the handoff it started from (open items carry over). Each stream of work keeps one handoff, so parallel sessions never overwrite each other. Works with a single repo or a multi-repo workspace. |
-| `/ez:clear-next-session [days=7] [--all] [--dry-run]` | Cleans up old handoffs per stream: deletes every handoff older than `days` (a stream's newest too, once nobody has continued it that long) and superseded ones whose PRs are all merged/closed; open items carry over into the same stream's handoff that stays. Works without git. |
+| `/handoff [topic]` | Ends a session with a handoff file (done · open · blocked on you · env/ops · proposed order) and a ready-to-paste prompt for the next session, then replaces the handoff it started from (open items carry over). Each stream of work keeps one handoff, so parallel sessions never overwrite each other. Works with a single repo or a multi-repo workspace. |
+| `/clear-handoff [days=7] [--all] [--dry-run]` | Cleans up old handoffs per stream: deletes every handoff older than `days` (a stream's newest too, once nobody has continued it that long) and superseded ones whose PRs are all merged/closed; open items carry over into the same stream's handoff that stays. Works without git. Also cleans up `next-session-*.md` files from older versions. |
+| `/process-flow [requirement]` | Turns a requirement into a BPMN-style swimlane (one lane per actor, yes/no decisions, open questions with recommended answers) before any code is written, iterates until the owner approves, then offers a BPMN 2.0 file and Given/When/Then acceptance criteria. Draws inline in the Claude desktop app; falls back to Mermaid elsewhere. |
 
 ## Layout
 
 ```
 .claude-plugin/
-  plugin.json        # plugin name "ez" → /ez:* namespace
+  plugin.json        # plugin name "ez" → optional /ez: prefix
   marketplace.json   # lets others install it with `plugin marketplace add`
 skills/
   <skill>/SKILL.md   # one folder per skill, plus any scripts it bundles

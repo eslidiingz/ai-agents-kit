@@ -1,9 +1,9 @@
 {
   "name": "ez",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "eslidiingz's kit of project-agnostic Claude Code skills and agents.",
   "author": {
     "name": "eslidiingz"
   },
-  "keywords": ["skills", "handoff", "session", "agents-kit"]
+  "keywords": ["skills", "handoff", "session", "bpmn", "swimlane", "agents-kit"]
 }

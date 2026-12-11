@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# List next-session handoff files with the facts needed to decide what to clear.
+# List session handoff files (handoff-*.md, plus next-session-*.md from older versions) with the facts needed to decide what to clear.
 # Read-only: never moves or deletes anything.
 #
 # Usage: scan.sh <dir> [<dir> ...]
 #   Each dir is a place handoffs live: a memory directory and/or <project>/.claude/handoffs.
 #
 # A stream is one line of work: `stream:` in the file's frontmatter, else the topic slug in
-# its name (next-session-<date>-<slug>[-N].md), else "default" for names without a slug.
+# its name (handoff-<date>-<slug>[-N].md or next-session-<date>-<slug>[-N].md), else "default" for names without a slug.
 #
 # Output, one block per directory, grouped by stream, newest first:
 #   <file>  stream=<slug>  date=<YYYY-MM-DD>  age=<N>d  newest=<yes|no>   (newest within its stream)
@@ -37,9 +37,9 @@ for dir in "$@"; do
 
   # stream<TAB>date<TAB>seq<TAB>path, grouped by stream, newest first. Date comes from the
   # file name, else from mtime; seq is the -2, -3 … suffix for a name that was already taken.
-  list=$(for f in "$dir"/next-session-*.md; do
+  list=$(for f in "$dir"/handoff-*.md "$dir"/next-session-*.md; do
     [ -f "$f" ] || continue
-    name=$(basename "$f" .md); rest=${name#next-session-}
+    name=$(basename "$f" .md); rest=${name#handoff-}; rest=${rest#next-session-}
     d=$(printf '%s' "$rest" | grep -oE '^[0-9]{4}-[0-9]{2}-[0-9]{2}')
     if [ -n "$d" ]; then rest=${rest#"$d"}; rest=${rest#-}; else
       d=$(date -r "$(mtime "$f")" +%F 2>/dev/null || date -d "@$(mtime "$f")" +%F); fi

@@ -10,7 +10,7 @@
     {
       "name": "ez",
       "source": "./",
-      "description": "Project-agnostic skills and agents: session handoff and more."
+      "description": "Project-agnostic skills and agents: session handoff, process-flow swimlanes and more."
     }
   ]
 }

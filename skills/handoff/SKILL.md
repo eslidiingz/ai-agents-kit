@@ -1,11 +1,11 @@
 ---
-name: next-session
+name: handoff
 description: Close the current session with a handoff note — what got done, what is still open, what is blocked on the user, and what the next session should do — plus a ready-to-paste starter prompt for the next session. Use when the user says "next session", "handoff", "wrap up", "ส่งต่องาน", "ปิด session", or is stopping because of cost, time, or a nearly full context window. Works in any project, single repo or multi-repo.
 argument-hint: "[short topic of this session (optional)]"
 allowed-tools: Bash, Read, Write, Edit, Grep, Glob
 ---
 
-# Next-session handoff
+# Session handoff
 
 Produce two things, and nothing else:
 1. **One handoff file** that a fresh session can read to pick up exactly where this one stopped.
@@ -27,7 +27,7 @@ It reports, for the root repo and every git repo one level below it: branch, bas
 Set `HANDOFF_BASE=origin/<branch>` if the project integrates on a branch the script can't guess, and `HANDOFF_FETCH=0` when offline.
 
 Also check, when they apply:
-- the **predecessor**: the handoff this session was told to read when it started (the path in the starter prompt that opened it). Read it — this handoff replaces it, so its open items must carry over (step 3). No predecessor in this conversation → this is a new stream; replace nothing. Other `next-session-*.md` files belong to other sessions: leave them alone;
+- the **predecessor**: the handoff this session was told to read when it started (the path in the starter prompt that opened it). Read it — this handoff replaces it, so its open items must carry over (step 3). No predecessor in this conversation → this is a new stream; replace nothing. Other handoff files (`handoff-*.md`, or `next-session-*.md` from older versions) belong to other sessions: leave them alone;
 - running dev servers or background tasks (e.g. `preview_list`, background shells) — which are running, which you stopped;
 - project plan / task files the session worked from (a `PLAN.md`, `TODO.md`, issue tracker IDs, etc.).
 
@@ -64,7 +64,7 @@ Leave out empty categories.
 
 **Stream:** one line of work, named by a short kebab-case slug. Continuing from a predecessor → reuse its stream. New stream → derive the slug from the topic argument or the session's main work (e.g. `payment-refund`). Several sessions can run at once; each stream keeps its own handoff, so they never overwrite each other.
 
-**Name:** `next-session-<YYYY-MM-DD>-<stream>.md`. If that name is taken, append `-2`, `-3`, … Never overwrite an existing handoff — write the new one first, then delete the predecessor (below).
+**Name:** `handoff-<YYYY-MM-DD>-<stream>.md`. If that name is taken, append `-2`, `-3`, … Never overwrite an existing handoff — write the new one first, then delete the predecessor (below). A predecessor named `next-session-…` (written by older versions) is replaced the same way; the new file always uses `handoff-`.
 
 **Carry over before replacing:** every open item (🟡 / 🔴 / ⏸ / ⚠️ / 🧪) in the predecessor must land in the new handoff — under its own category, with its status updated from this session's facts. Drop an item only with evidence it is finished (PR merged, done this session, the user said so), and list it under ✅ Done.
 
@@ -72,7 +72,7 @@ Leave out empty categories.
 
 ```markdown
 ---
-name: next-session-<YYYY-MM-DD>-<stream>
+name: handoff-<YYYY-MM-DD>-<stream>
 description: Open work in stream <stream> after the <date> session (<topic>) — replaces <predecessor file or "none">; status per item, questions for the user, proposed order
 metadata:
   type: project
@@ -98,9 +98,9 @@ Session <date> · stream <stream> · <topic> · ended because <cost / end of day
 
 **Then delete the predecessor** — only after the new file is written, and only that one file. If it is already gone (another session started from the same handoff and replaced it first), skip. Never delete any other handoff: they belong to other sessions.
 
-In a memory directory, `MEMORY.md` gets one line per stream: replace the predecessor's line, or add one for a new stream — `- [Open work: <stream> after <date> → continue](next-session-<date>-<stream>.md) — <one-line highlight>`.
+In a memory directory, `MEMORY.md` gets one line per stream: replace the predecessor's line, or add one for a new stream — `- [Open work: <stream> after <date> → continue](handoff-<date>-<stream>.md) — <one-line highlight>`.
 
-Each stream keeps exactly one handoff. Streams nobody continues are cleaned up by `/ez:clear-next-session`.
+Each stream keeps exactly one handoff. Streams nobody continues are cleaned up by the `clear-handoff` skill.
 
 **Never write** secret values, tokens, passwords, OTPs, or real customer personal data. Env var *names* are fine; their values are not.
 
